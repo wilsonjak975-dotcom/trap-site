@@ -1,0 +1,19 @@
+name: Replace index.html
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  replace-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace index.html with Lulu site
+        run: |
+          git config user.name "wilsonjak975-dotcom"
+          git config user.email "wilsonjak975-dotcom@users.noreply.github.com"
+          git rm -q index.html
+          git mv shui-tun-lu-lu-guan-wang.html index.html
+          git status --short
+          git commit -m "Replace index.html with Lulu official site"
+          git push
